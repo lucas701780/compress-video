@@ -1,0 +1,35 @@
+schema: spec-driven
+context: |
+  本專案是一個簡易的影片壓縮工具，透過 Bash 腳本 (compress.sh) 包裝 ffmpeg 提供
+  命令列介面。使用者輸入影片檔案與可選的 CRF 值，腳本會以 H.264 (libx264) 編碼、
+  AAC 音訊輸出為 .mp4 格式，並自動產生帶有 _compressed 後綴的輸出檔名以避免覆蓋。
+  技術棧：Bash + ffmpeg，目標執行環境為 macOS（使用 stat -f%z），亦相容 Linux。
+  專案重視易用性與相容性（H.264 + faststart 適合網頁播放），無外部相依套件管理。
+rules:
+  specs:
+    - Describe observable behavior only — no implementation details, technology
+      choices, or internal structure
+    - MUST = required with no exceptions; SHOULD = default unless explicitly
+      justified; MAY = genuinely optional
+    - Each requirement must be independently verifiable from outside the system
+  change:
+    - Implement only what is in scope in proposal.md — if scope needs to expand,
+      use /spec-driven-modify first, never expand silently
+    - When a requirement or task is ambiguous, ask the user before proceeding —
+      do not assume or guess
+    - Delta specs must reflect what was actually built, not the original plan
+    - Mark tasks [x] immediately upon completion — never batch at the end
+    - Every change must include test tasks (lint + unit tests at minimum)
+  code:
+    - Read existing code before modifying it
+    - Implement only what the current task requires — no speculative features
+    - No abstractions for hypothetical future needs (YAGNI)
+  test:
+    - Tests must verify observable behavior described in specs, not internal
+      implementation details
+    - Each test must be independent — no shared mutable state between tests
+    - Prefer real dependencies over mocks for code the project owns
+# fileMatch:              # per-pattern rules applied in addition to global rules above
+#   - pattern: "**/*.test.*"
+#     rules:
+#       - Tests must cover happy path, error cases, and edge cases

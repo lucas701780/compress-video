@@ -1,0 +1,7 @@
+node_modules/
+.tmp/
+package-lock.json
+
+# Local test/output media — do not commit
+*.mov
+*.mp4
